@@ -1,0 +1,32 @@
+name: CI
+
+# On every push and pull request: run the offline tests, then a Semgrep static
+# analysis scan. The tests use a fake model (dependency injection), so they need
+# no model server and no API key.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests (pytest)
+        run: python -m pytest -q
+
+      - name: Static analysis (Semgrep)
+        run: semgrep scan --config auto logtriage.py
