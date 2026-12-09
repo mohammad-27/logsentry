@@ -1,0 +1,5 @@
+Jul 25 08:00:05 web01 sshd[5486]: Accepted password for alice from 10.0.0.178 port 12806 ssh2
+Jul 25 08:11:13 web01 sshd[5020]: Failed password for test from 203.0.113.168 port 21434 ssh2
+Jul 25 08:12:50 web01 sshd[6748]: Failed password for postgres from 192.0.2.96 port 7221 ssh2
+Jul 25 08:15:11 web01 sudo:   jdoe : TTY=pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/bin/cat /etc/shadow
+Jul 25 08:16:42 web01 sshd[8481]: Invalid user user from 203.0.113.59 port 41895

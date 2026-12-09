@@ -1,0 +1,6 @@
+line,label,severity,reason
+Jul 25 08:00:05 web01 sshd[5486]: Accepted password for alice from 10.0.0.178 port 12806 ssh2,BENIGN,1,"The log indicates a successful SSH login for a user from an internal IP address, which is a standard authentication event."
+Jul 25 08:11:13 web01 sshd[5020]: Failed password for test from 203.0.113.168 port 21434 ssh2,SUSPICIOUS,2,"The log indicates a failed SSH login attempt for a non-standard user 'test' from an external IP address, which is a common indicator of brute-force activity."
+Jul 25 08:12:50 web01 sshd[6748]: Failed password for postgres from 192.0.2.96 port 7221 ssh2,SUSPICIOUS,3,"The log indicates a failed SSH password attempt for the postgres user, suggesting a potential brute-force attack or unauthorized access attempt."
+Jul 25 08:15:11 web01 sudo:   jdoe : TTY=pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/bin/cat /etc/shadow,MALICIOUS,5,A user executed a command to read the sensitive /etc/shadow file containing password hashes via sudo from the /tmp directory.
+Jul 25 08:16:42 web01 sshd[8481]: Invalid user user from 203.0.113.59 port 41895,SUSPICIOUS,3,"The log indicates an SSH login attempt with an invalid username from an external IP address, which is a common indicator of brute-force attacks."

@@ -1,0 +1,28 @@
+title: SSH Brute Force and Privilege Escalation via Shadow File Access
+id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+status: experimental
+description: Detects SSH brute force attempts followed by suspicious access to the shadow file via sudo, indicating potential credential harvesting after initial compromise.
+logsource:
+  category: process_creation
+  product: linux
+  service: syslog
+detection:
+  selection_ssh_fail:
+    field: message
+    contains:
+      - 'Failed password for'
+      - 'Invalid user'
+  selection_shadow_access:
+    field: message
+    contains:
+      - 'COMMAND=/bin/cat /etc/shadow'
+      - 'COMMAND=/bin/cat /etc/shadow'
+  condition: selection_ssh_fail or selection_shadow_access
+falsepositives:
+  - Legitimate administrative access to shadow file (rare)
+  - Automated testing scripts
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1003
+  - attack.t1110
